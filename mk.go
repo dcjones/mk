@@ -187,7 +187,9 @@ func mkNode(g *graph, u *node, dryrun bool, required bool) {
 	}
 
 	prereqs_required := required && (e.r.attributes.virtual || !u.exists)
-	mkNodePrereqs(g, u, e, prereqs, dryrun, prereqs_required)
+	if s := mkNodePrereqs(g, u, e, prereqs, dryrun, prereqs_required); s == nodeStatusFailed {
+		finalstatus = nodeStatusFailed
+	}
 
 	uptodate := true
 	if !e.r.attributes.virtual {
@@ -388,4 +390,7 @@ func main() {
 
 	g := buildgraph(rs, "")
 	mkNode(g, g.root, dryrun, true)
+	if g.root.status == nodeStatusFailed {
+		os.Exit(1)
+	}
 }

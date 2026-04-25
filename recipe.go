@@ -90,7 +90,7 @@ func dorecipe(target string, u *node, e *edge, dryrun bool) bool {
 
 	input := expandRecipeSigils(e.r.recipe, vars)
 	sh := "sh"
-	args := []string{}
+	args := []string{"-e"}
 
 	if len(e.r.shell) > 0 {
 		sh = e.r.shell[0]
